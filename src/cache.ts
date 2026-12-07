@@ -6,7 +6,6 @@ import {
   renameSync,
 } from 'node:fs'
 import { dirname } from 'node:path'
-import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { gunzipSync, gzipSync } from 'node:zlib'
@@ -85,7 +84,7 @@ export async function download(url: string, path: string) {
       throw new Error(`${url}: HTTP ${response.status}`)
     }
     mkdirSync(dirname(path), { recursive: true })
-    await pipeline(Readable.fromWeb(response.body), createWriteStream(partial))
+    await pipeline(response.body, createWriteStream(partial))
     renameSync(partial, path)
   }
 }
