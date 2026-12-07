@@ -250,7 +250,7 @@ export function proteinMap(gene: Gene) {
   const rowHeight = 13
   const axisY = top + tracks.length * rowHeight + 4
   return `
-    <div class="map-wrap"><svg class="map protein-map" viewBox="0 0 ${width} ${axisY + 22}" data-first="${scale(1)}" data-last="${scale(gene.length)}" data-length="${gene.length}" role="img" aria-label="Protein map of ${esc(gene.gene)}: variants and each partner's interface residues along ${gene.length} residues">
+    <div class="map-wrap"><svg class="map protein-map" viewBox="0 0 ${width} ${axisY + 22}" width="${width}" height="${axisY + 22}" data-first="${scale(1)}" data-last="${scale(gene.length)}" data-length="${gene.length}" role="img" aria-label="Protein map of ${esc(gene.gene)}: variants and each partner's interface residues along ${gene.length} residues">
       ${LABEL_KEYS.map(
         label =>
           `<text class="row-label" x="0" y="${rows[label] + 9}">${LABELS[label]}</text>${gene.variants
@@ -562,7 +562,7 @@ export function isoformMap(record: IsoformRecord) {
     })
     .join('')
   return `
-    <div class="map-wrap"><svg class="map" style="min-width:${Math.round(width * 0.76)}px" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(record.gene)} isoforms aligned to the canonical protein, under its ClinVar pathogenic sites and each partner's predicted interface">
+    <div class="map-wrap"><svg class="map" style="min-width:${Math.round(width * 0.76)}px" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(record.gene)} isoforms aligned to the canonical protein, under its ClinVar pathogenic sites and each partner's predicted interface">
       ${tracks.map((t, index) => `<g class="map-row" data-guide="${esc(t.key)}"${t.members ? ` data-members="${esc(t.members)}"` : ''}><rect class="row-hit" x="0" y="${index * trackHeight - 3}" width="${mapWidth}" height="${trackHeight}" /><text class="row-label" x="0" y="${index * trackHeight + 9}">${esc(t.label)}<title>${esc(t.names)}</title></text>${t.marks(index * trackHeight)}</g>`).join('')}
       ${headers}
       ${rows
@@ -639,7 +639,7 @@ export function surfaceMap(g: GAlpha, labels: Record<string, string> = {}) {
   const marks = g.variants.filter(v => v.label !== 'benign')
   const elements = cgnElements(labels)
   return `
-    <div class="map-wrap"><svg class="map" viewBox="0 0 ${width} ${elements.length ? 96 : 76}" role="img" aria-label="${esc(g.gene)} residues contacting a receptor, by number of structures">
+    <div class="map-wrap"><svg class="map" viewBox="0 0 ${width} ${elements.length ? 96 : 76}" width="${width}" height="${elements.length ? 96 : 76}" role="img" aria-label="${esc(g.gene)} residues contacting a receptor, by number of structures">
       ${marks.map(v => `<rect x="${scale(v.position) - 1.5}" y="0" width="3" height="9" fill="var(--${v.label})"><title>${esc(v.change)} ${LABELS[v.label]}</title></rect>`).join('')}
       ${g.counts.map(([r, n]) => `<rect x="${scale(r) - 1.25}" y="${46 - (30 * n) / most}" width="2.5" height="${(30 * n) / most}" fill="var(--interface)"><title>residue ${r}: contacts the receptor in ${n} of ${g.structures} structures</title></rect>`).join('')}
       <line class="axis" x1="20" x2="${width - 20}" y1="48" y2="48" />

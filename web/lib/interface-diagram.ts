@@ -26,7 +26,7 @@ export function interfaceDiagram() {
   const protein = blob(120, 92, 112, 70, 0.6)
   const partner = blob(296, 90, 98, 64, 2.1)
   return `
-    <svg class="interface-diagram" viewBox="0 0 400 200" role="img" aria-label="Cartoon of a disease protein touching its partner protein; the strip of the protein where they touch is the interface">
+    <svg class="interface-diagram" viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="Cartoon of a disease protein touching its partner protein; the strip of the protein where they touch is the interface">
       <defs>
         <clipPath id="interface-left"><path d="${seam(-3)}H0V0Z" /></clipPath>
         <clipPath id="interface-right"><path d="${seam(3)}H400V0Z" /></clipPath>

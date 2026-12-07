@@ -14,7 +14,7 @@ function cloud(diseases: DiseaseRow[], layout: { width: number; height: number; 
     layout.min,
     layout.max,
   )
-  return `<svg class="disease-cloud ${className}" viewBox="0 0 ${layout.width} ${layout.height}" role="group" aria-label="The diseases with most pathogenic variants at a predicted interface">${words
+  return `<svg class="disease-cloud ${className}" viewBox="0 0 ${layout.width} ${layout.height}" width="${layout.width}" height="${layout.height}" role="group" aria-label="The diseases with most pathogenic variants at a predicted interface">${words
     .map(
       w =>
         `<a href="${diseaseHref(w.disease.page)}" data-page="${esc(w.disease.page)}"><text class="${w.group ? 'paired' : ''}" x="${w.x.toFixed(1)}" y="${w.y.toFixed(1)}" font-size="${w.size.toFixed(1)}">${esc(w.text)}<title>${esc(w.text)}: ${w.disease.pathogenic} pathogenic and ${w.disease.uncertain} uncertain variants at an interface, in ${w.disease.genes} ${w.disease.genes === 1 ? 'gene' : 'genes'}</title></text></a>`,

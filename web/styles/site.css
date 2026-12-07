@@ -686,6 +686,7 @@ h3 {
   display: block;
   width: 100%;
   max-width: 360px;
+  height: auto;
 }
 
 .hero-shot {
@@ -751,6 +752,7 @@ h3 {
 
 .tour-play-icon svg {
   width: 50%;
+  height: auto;
   margin-left: 8%;
   fill: currentColor;
 }

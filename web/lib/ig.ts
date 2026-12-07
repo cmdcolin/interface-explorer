@@ -81,7 +81,7 @@ export function igMap(record: IgRecord) {
     })
     .join('')
   return `
-    <div class="map-wrap"><svg class="map" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-label="${esc(record.gene)} isoforms that lack Ig-like domains, aligned to the canonical protein, under the domains each antibody binds">
+    <div class="map-wrap"><svg class="map" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" role="img" aria-label="${esc(record.gene)} isoforms that lack Ig-like domains, aligned to the canonical protein, under the domains each antibody binds">
       ${record.domains
         .map(
           (domain, index) =>
@@ -215,7 +215,7 @@ export function spliceDiagram() {
   const arrow = (y: number) =>
     `<path d="M515 ${y} V${y + 22} m-6 -8 l6 8 l6 -8" class="splice-line"/>`
   return `
-    <div class="map-wrap"><svg class="map splice" viewBox="0 0 1000 420" role="img" aria-label="Splicing can skip exons 5 and 6 of the CD22 gene. The full-length mRNA joins every exon and gives a protein with seven domains. The spliced mRNA skips exons 5 and 6 and gives a protein without domains 3 and 4">
+    <div class="map-wrap"><svg class="map splice" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Splicing can skip exons 5 and 6 of the CD22 gene. The full-length mRNA joins every exon and gives a protein with seven domains. The spliced mRNA skips exons 5 and 6 and gives a protein without domains 3 and 4">
       <style>
         .splice .kept { fill: var(--interface); }
         .splice .skipped { fill: var(--uncertain); }

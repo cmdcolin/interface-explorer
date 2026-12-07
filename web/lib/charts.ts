@@ -57,7 +57,7 @@ export function geneScatter(genes: GeneRow[]) {
   }
   return `
     <div class="scatter-wrap">
-      <svg class="scatter" viewBox="0 0 ${width} ${height}" role="img" aria-label="Each gene by its pathogenic and uncertain ClinVar missense variants at a predicted interface">
+      <svg class="scatter" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Each gene by its pathogenic and uncertain ClinVar missense variants at a predicted interface">
         ${SCATTER_TICKS.filter(t => t <= maxX)
           .map(
             t =>
